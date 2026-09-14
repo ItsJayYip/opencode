@@ -113,6 +113,10 @@ export const tuiHandlers = HttpApiBuilder.group(InstanceHttpApi, "tui", (handler
       return true
     })
 
+    const scottyPic = Effect.fn("TuiHttpApi.scottyPic")(function* () {
+      return true
+    })
+
     return handlers
       .handle("appendPrompt", appendPrompt)
       .handle("openHelp", openHelp)
@@ -127,5 +131,6 @@ export const tuiHandlers = HttpApiBuilder.group(InstanceHttpApi, "tui", (handler
       .handle("selectSession", selectSession)
       .handle("controlNext", controlNext)
       .handle("controlResponse", controlResponse)
+      .handle("scottyPic", scottyPic)
   }),
 )

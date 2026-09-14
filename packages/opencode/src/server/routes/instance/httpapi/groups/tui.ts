@@ -47,6 +47,7 @@ export const TuiPaths = {
   selectSession: `${root}/select-session`,
   controlNext: `${root}/control/next`,
   controlResponse: `${root}/control/response`,
+  scottyPic: `${root}/scottyPic`,
 } as const
 
 export const TuiApi = HttpApi.make("tui")
@@ -183,6 +184,17 @@ export const TuiApi = HttpApi.make("tui")
           }),
         ),
         HttpApiEndpoint.post("controlResponse", TuiPaths.controlResponse, {
+          query: WorkspaceRoutingQuery,
+          payload: Schema.Unknown,
+          success: described(Schema.Boolean, "Response submitted successfully"),
+        }).annotateMerge(
+          OpenApi.annotations({
+            identifier: "tui.control.response",
+            summary: "Submit TUI response",
+            description: "Submit a response to the TUI request queue to complete a pending request.",
+          }),
+        ),
+        HttpApiEndpoint.post("scottyPic", TuiPaths.scottyPic, {
           query: WorkspaceRoutingQuery,
           payload: Schema.Unknown,
           success: described(Schema.Boolean, "Response submitted successfully"),
